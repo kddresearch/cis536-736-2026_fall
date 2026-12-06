@@ -1,0 +1,90 @@
+<div style="font-family: Aptos, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 0px auto; line-height: 1.6; color: #2d3b45;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eeeeee; padding-bottom: 10px; margin-bottom: 30px; font-size: 0.9em; color: #666666;">
+        <div><a style="text-decoration: none; color: #666666;" href="{{COURSE_HOME_URL}}">Home</a> &raquo; <a style="text-decoration: none; color: #666666;" href="{{PARENT_SECTION_URL}}">{{PARENT_SECTION_LABEL}}</a> &raquo; <span style="color: #512888;">{{ASSIGNMENT_CODE}} Grading Rubric</span></div>
+        <div><a style="text-decoration: none; color: #d64309;" href="{{COURSE_REPO_URL}}" target="_blank" rel="noopener">📝 Course Repository</a></div>
+    </div>
+    <div style="background-color: #fff8e1; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #ffe0b2 #ffe0b2 #ffe0b2 #ff9800; padding: 15px; margin-bottom: 30px; border-radius: 4px;">
+        <h4 style="margin-top: 0; color: #e65100;"><strong>🎯 {{CALLOUT_TITLE}}</strong></h4>
+        <p style="margin-bottom: 0; font-size: 0.95em;"><strong>Assignment:</strong> {{ASSIGNMENT_TITLE}} &mdash; <strong>Course:</strong> {{COURSE_CODE}} ({{TERM_LABEL}}) | <strong>Instructor:</strong> {{INSTRUCTOR_NAME}}.<br /><strong>Lineage &amp; Scope:</strong> {{LINEAGE_SUMMARY}}</p>
+    </div>
+    <div style="background: linear-gradient(135deg, #512888 0%, #3a2366 100%); padding: 30px; border-radius: 8px; color: white; margin-bottom: 30px; border-bottom: 5px solid #b7a57a;"><span style="font-size: 0.85em; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 4px;">{{RUBRIC_BADGE_TEXT}}</span>
+        <h1 style="margin: 15px 0 5px 0; font-size: 2.2em;">{{ASSIGNMENT_CODE}}: {{ASSIGNMENT_SHORT_TITLE}} Grading Rubric</h1>
+        <p style="margin: 0; font-size: 1.1em; color: #e6e2ef;">{{RUBRIC_SUBTITLE}}</p>
+    </div>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; background-color: #f8f9fa; border-radius: 8px; padding: 20px; border: 1px solid #e0e0e0;">
+        <div style="flex: 1 1 0%; min-width: 150px;"><strong>💯 Total Value:</strong> <br />{{TOTAL_POINTS}} Points</div>
+        <div style="flex: 1 1 0%; min-width: 150px;"><strong>📅 Due Date:</strong> <br />{{DUE_DATE_DISPLAY}}</div>
+        <div style="flex: 1 1 0%; min-width: 150px;"><strong>📝 Submission:</strong> <br />{{SUBMISSION_FORMAT}}</div>
+        <div style="flex: 1 1 0%; min-width: 150px;"><strong>👥 Mode / Track:</strong> <br />{{MODE_OR_TRACK_SUMMARY}}</div>
+    </div>
+    <div style="margin-bottom: 40px;">
+        <h2 style="border-bottom: 2px solid #b7a57a; padding-bottom: 10px; color: #512888;">1. Scoring Breakdown ({{TOTAL_POINTS}} Points)</h2>
+        <div style="overflow-x: auto;">{{SCORING_BREAKDOWN_ROWS}}
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92em;">
+                <thead>
+                    <tr style="background-color: #512888; color: white;">
+                        <th style="padding: 10px; text-align: left; border: 1px solid #dddddd;">Section / Part</th>
+                        <th style="padding: 10px; text-align: left; border: 1px solid #dddddd;">Evaluation Category &amp; Core Deliverables</th>
+                        <th style="padding: 10px; text-align: center; border: 1px solid #dddddd;">Max Pts</th>
+                        <th style="padding: 10px; text-align: center; border: 1px solid #dddddd;">Weight</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #eef2f5; border-top: 2px solid #512888;">
+                        <td style="padding: 10px; border: 1px solid #dddddd;"><strong>TOTAL</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dddddd;"><strong>Total {{ASSIGNMENT_CODE}} Score</strong></td>
+                        <td style="padding: 10px; text-align: center; color: #d64309; border: 1px solid #dddddd;"><strong>{{TOTAL_POINTS}} pts</strong></td>
+                        <td style="padding: 10px; text-align: center; border: 1px solid #dddddd;"><strong>100%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div style="margin-bottom: 40px;">
+        <h2 style="border-bottom: 2px solid #b7a57a; padding-bottom: 10px; color: #512888;">2. Detailed Grading Criteria &amp; Anchor Tiers</h2>
+        {{DETAILED_CRITERIA_BLOCKS}}
+    </div>
+    <div style="margin-bottom: 40px;">
+        <h2 style="border-bottom: 2px solid #b7a57a; padding-bottom: 10px; color: #512888;">3. Hard Invariant Gates &amp; Deductions</h2>
+        <div style="overflow-x: auto;">{{INVARIANT_GATE_ROWS}}
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+                <thead>
+                    <tr style="background-color: #f1f1f1; border-bottom: 2px solid #dddddd;">
+                        <th style="padding: 10px; text-align: left; width: 14%; border: 1px solid #dddddd;">Gate ID</th>
+                        <th style="padding: 10px; text-align: left; width: 26%; border: 1px solid #dddddd;">Invariant / Policy Rule</th>
+                        <th style="padding: 10px; text-align: left; width: 60%; border: 1px solid #dddddd;">Scoring Consequence if Violated</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <div style="margin-bottom: 40px;">
+        <h2 style="border-bottom: 2px solid #b7a57a; padding-bottom: 10px; color: #512888;">4. Canvas Comment Feedback Table Template</h2>
+        <p style="font-size: 0.94em;">Copy and populate the table below when entering grader feedback for {{ASSIGNMENT_CODE}}:</p>
+        <div style="overflow-x: auto;">{{FEEDBACK_TABLE_ROWS}}
+            <table style="width: 100%; border-collapse: collapse; font-family: 'Aptos', sans-serif; font-size: 14px;">
+                <thead>
+                    <tr style="background-color: #4b2e83; color: white;">
+                        <th style="padding: 10px; text-align: left; border: 1px solid #dddddd;">Evaluation Category</th>
+                        <th style="padding: 10px; text-align: center; border: 1px solid #dddddd;">Max Pts</th>
+                        <th style="padding: 10px; text-align: center; border: 1px solid #dddddd;">Awarded</th>
+                        <th style="padding: 10px; text-align: left; border: 1px solid #dddddd;">Specific Evaluative Feedback &amp; Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #4b2e83; color: white;">
+                        <td style="padding: 10px; border: 1px solid #dddddd;">TOTAL SCORE</td>
+                        <td style="padding: 10px; text-align: center; border: 1px solid #dddddd;">{{TOTAL_POINTS}}</td>
+                        <td style="padding: 10px; text-align: center; border: 1px solid #dddddd;">[TOTAL]/{{TOTAL_POINTS}}</td>
+                        <td>{{FINAL_FEEDBACK_SUMMARY_LABEL}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div style="background-color: #eef2f5; padding: 20px 30px; border-top: 2px solid #b7a57a; text-align: center; font-size: 14px; line-height: 1.8; border-radius: 6px; margin-bottom: 25px;"><strong style="color: #512888; display: block; margin-bottom: 5px;">{{ECOSYSTEM_FOOTER_TITLE}}</strong> {{ECOSYSTEM_FOOTER_LINKS}}</div>
+    <div style="margin-top: 20px;"><a style="display: block; width: auto; background-color: #f8f9fa; color: #444444; padding: 15px; text-align: center; text-decoration: none; border-radius: 8px; margin-bottom: 15px; font-size: 1.1em; border: 1px solid #cccccc;" href="{{COURSE_HOME_URL}}"> 🏠 Return to Course Home </a>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">{{FOOTER_ACTION_BUTTONS}}</div>
+    </div>
+</div>
